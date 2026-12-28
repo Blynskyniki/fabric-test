@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Калькулятор натяжных потолков</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <div class="wrap page-header__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">⌂</span>
+        <div>
+          <h1 class="brand__title">Калькулятор натяжных потолков</h1>
+          <p class="brand__subtitle">Оцените стоимость полотна, светильников и подсветки за минуту</p>
+        </div>
+      </div>
+      <div class="page-header__actions no-print">
+        <button type="button" class="btn btn--ghost" id="resetBtn">Сбросить</button>
+        <button type="button" class="btn btn--primary" id="printBtn">Печать сметы</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="card card--form no-print" aria-labelledby="formTitle">
+      <h2 class="card__title" id="formTitle">Параметры потолка</h2>
+
+      <form id="calcForm" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label class="field__label" for="width">Ширина, м</label>
+            <input class="field__input" id="width" name="width" type="text" inputmode="decimal"
+                   autocomplete="off" value="4" aria-describedby="widthError">
+            <p class="field__error" id="widthError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="length">Длина, м</label>
+            <input class="field__input" id="length" name="length" type="text" inputmode="decimal"
+                   autocomplete="off" value="3" aria-describedby="lengthError">
+            <p class="field__error" id="lengthError" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend class="field__label">Фактура полотна</legend>
+          <div class="textures" role="radiogroup" aria-label="Фактура полотна">
+            <label class="texture">
+              <input type="radio" name="texture" value="matte" checked>
+              <span class="texture__body">
+                <span class="texture__swatch texture__swatch--matte" aria-hidden="true"></span>
+                <span class="texture__name">Матовая</span>
+                <span class="texture__price"><span data-price-texture="matte">800</span> ₽/м²</span>
+              </span>
+            </label>
+            <label class="texture">
+              <input type="radio" name="texture" value="satin">
+              <span class="texture__body">
+                <span class="texture__swatch texture__swatch--satin" aria-hidden="true"></span>
+                <span class="texture__name">Сатиновая</span>
+                <span class="texture__price"><span data-price-texture="satin">950</span> ₽/м²</span>
+              </span>
+            </label>
+            <label class="texture">
+              <input type="radio" name="texture" value="gloss">
+              <span class="texture__body">
+                <span class="texture__swatch texture__swatch--gloss" aria-hidden="true"></span>
+                <span class="texture__name">Глянцевая</span>
+                <span class="texture__price"><span data-price-texture="gloss">1100</span> ₽/м²</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field__label" for="lights">Точечные светильники, шт.</label>
+            <input class="field__input" id="lights" name="lights" type="text" inputmode="numeric"
+                   autocomplete="off" value="4" aria-describedby="lightsError">
+            <p class="field__error" id="lightsError" aria-live="polite"></p>
+          </div>
+          <div class="field field--check">
+            <label class="check">
+              <input type="checkbox" id="led" name="led">
+              <span class="check__box" aria-hidden="true"></span>
+              <span class="check__text">
+                Подсветка по периметру
+                <span class="check__hint"><span data-price="led">750</span> ₽/пог.м</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="price-editor-wrap">
+          <details class="price-editor">
+            <summary class="price-editor__summary">
+              <span>Цены можно изменить</span>
+              <span class="price-editor__hint no-print">учебные цены, ₽</span>
+            </summary>
+            <div class="price-editor__grid">
+              <label class="field field--compact">
+                <span class="field__label">Матовая, ₽/м²</span>
+                <input class="field__input" type="text" inputmode="decimal" data-price-input="matte" value="800">
+              </label>
+              <label class="field field--compact">
+                <span class="field__label">Сатиновая, ₽/м²</span>
+                <input class="field__input" type="text" inputmode="decimal" data-price-input="satin" value="950">
+              </label>
+              <label class="field field--compact">
+                <span class="field__label">Глянцевая, ₽/м²</span>
+                <input class="field__input" type="text" inputmode="decimal" data-price-input="gloss" value="1100">
+              </label>
+              <label class="field field--compact">
+                <span class="field__label">Светильник, ₽/шт.</span>
+                <input class="field__input" type="text" inputmode="decimal" data-price-input="light" value="500">
+              </label>
+              <label class="field field--compact">
+                <span class="field__label">Подсветка, ₽/пог.м</span>
+                <input class="field__input" type="text" inputmode="decimal" data-price-input="led" value="750">
+              </label>
+            </div>
+            <p class="price-editor__note">Нечисловое или отрицательное значение заменяется ценой по умолчанию.</p>
+          </details>
+        </div>
+      </form>
+    </section>
+
+    <section class="card card--result" aria-labelledby="resultTitle">
+      <h2 class="card__title" id="resultTitle">Смета</h2>
+
+      <div class="result-error" id="resultError" role="alert" hidden>
+        <strong>Смета не рассчитана.</strong>
+        <span id="resultErrorText">Проверьте введённые параметры.</span>
+      </div>
+
+      <div id="estimate">
+        <div class="plan" aria-label="Схема помещения">
+          <svg id="planSvg" class="plan__svg" viewBox="0 0 420 320" role="img"
+               aria-labelledby="planTitle planDesc">
+            <title id="planTitle">Схема помещения</title>
+            <desc id="planDesc">Прямоугольная комната с размерами и светильниками</desc>
+          </svg>
+        </div>
+
+        <dl class="metrics">
+          <div class="metric">
+            <dt class="metric__label">Площадь</dt>
+            <dd class="metric__value" id="areaValue">12 м²</dd>
+          </div>
+          <div class="metric">
+            <dt class="metric__label">Периметр</dt>
+            <dd class="metric__value" id="perimeterValue">14 м</dd>
+          </div>
+          <div class="metric">
+            <dt class="metric__label">Полотно</dt>
+            <dd class="metric__value" id="textureValue">Матовая</dd>
+          </div>
+        </dl>
+
+        <div class="table-wrap">
+          <table class="estimate-table">
+            <caption class="sr-only">Детализация сметы</caption>
+            <thead>
+              <tr>
+                <th scope="col">Позиция</th>
+                <th scope="col" class="num">Кол-во</th>
+                <th scope="col" class="num">Цена</th>
+                <th scope="col" class="num">Сумма</th>
+              </tr>
+            </thead>
+            <tbody id="estimateRows"></tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="3">Итого</th>
+                <td class="num total-cell" id="totalValue">11 600 ₽</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <p class="estimate-note">Базовая стоимость включает монтаж. Цены учебные и не являются офертой.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer no-print">
+    <div class="wrap">
+      <p>Калькулятор работает автономно в браузере и не отправляет данные.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
